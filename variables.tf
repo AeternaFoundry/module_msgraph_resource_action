@@ -12,8 +12,10 @@ Optional:
     - query_parameters
     - response_export_values
     - retry
+    - when
     - timeouts (block):
         - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -28,8 +30,10 @@ EOT
     retry = optional(object({
       error_message_regex = list(string)
     }))
+    when = optional(string)
     timeouts = optional(object({
       create = optional(string)
+      delete = optional(string)
     }))
   }))
 }

@@ -42,4 +42,8 @@ output "resource_actions_retry" {
   description = "Map of retry values across all resource_actions, keyed the same as var.resource_actions except keys with no retry are omitted"
   value       = { for k, v in msgraph_resource_action.resource_actions : k => v.retry if v.retry != null && length(v.retry) > 0 }
 }
+output "resource_actions_when" {
+  description = "Map of when values across all resource_actions, keyed the same as var.resource_actions except keys with no when are omitted"
+  value       = { for k, v in msgraph_resource_action.resource_actions : k => v.when if v.when != null && length(v.when) > 0 }
+}
 
